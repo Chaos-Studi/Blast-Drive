@@ -11,6 +11,8 @@ GameObject:
   - component: {fileID: 2451727232943541992}
   - component: {fileID: 3707412265107927058}
   - component: {fileID: 133068009326488419}
+  - component: {fileID: 5785408505799590356}
+  - component: {fileID: 1420628714283798843}
   m_Layer: 3
   m_Name: Visual
   m_TagString: Untagged
@@ -107,6 +109,40 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BlastDrive.Player.PlayerVisual
   playerIndicator: {fileID: 8929217864626346572}
+--- !u!95 &5785408505799590356
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3623957256540719810}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 9fab68147293cb54a8c72b763bf6089f, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &1420628714283798843
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3623957256540719810}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4352fe3de9a2b8d4090c6c03f2eca7f4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BlastDrive.Player.PlayerAnimation
 --- !u!1 &6167155825299337096
 GameObject:
   m_ObjectHideFlags: 0
