@@ -71,6 +71,7 @@ namespace BlastDrive.Bombs
             explosionSystem.DestroyAffectedBlocks(affectedCells);
 
             explosionSystem.SpawnExplosions(
+                bomb.Cell,
                 affectedCells,
                 bomb.OwnerPlayerId
             );
