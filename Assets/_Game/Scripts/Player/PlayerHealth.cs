@@ -20,6 +20,8 @@ namespace BlastDrive.Player
 
         private float invulnerableUntil;
 
+        public int MaxHealth => maxHealth;
+
         private void Awake()
         {
             CurrentHealth = maxHealth;

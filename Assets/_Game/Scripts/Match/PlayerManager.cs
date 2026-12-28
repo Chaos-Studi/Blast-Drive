@@ -127,9 +127,10 @@ namespace BlastDrive.Match
             if (visual != null)
             {
                 visual.SetPlayerColor(
-                    playerColors[index % playerColors.Length]
+                    GetPlayerColor(participant.PlayerId)
                 );
             }
+
 
             participant.AssignAvatar(avatar);
 
@@ -247,6 +248,14 @@ namespace BlastDrive.Match
                     rb.linearVelocity = Vector2.zero;
                 }
             }
+        }
+
+
+        public Color GetPlayerColor(int playerId)
+        {
+            int index = Mathf.Max(0, playerId - 1);
+
+            return playerColors[index % playerColors.Length];
         }
     }
 }
