@@ -16,6 +16,9 @@ namespace BlastDrive.Match
 
         public int CurrentRound { get; private set; }
 
+        public int TotalRounds =>
+            config != null ? config.RoundCount : 0;
+
         private Coroutine nextRoundRoutine;
 
         private void OnEnable()
