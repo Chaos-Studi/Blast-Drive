@@ -16,6 +16,11 @@ namespace BlastDrive.Bombs
         private float remainingTime;
         private bool isArmed;
 
+        public float FuseProgress =>
+        fuseTime > 0f
+            ? Mathf.Clamp01(1f - remainingTime / fuseTime)
+            : 1f;
+
         public void Initialize(
             Vector3Int cell,
             int explosionRange,

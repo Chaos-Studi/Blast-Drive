@@ -10,6 +10,8 @@ GameObject:
   m_Component:
   - component: {fileID: 4652161559644690091}
   - component: {fileID: 6584581962010878651}
+  - component: {fileID: 4429919107366686055}
+  - component: {fileID: 2165104753656862947}
   m_Layer: 0
   m_Name: Visual
   m_TagString: Untagged
@@ -92,6 +94,42 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!95 &4429919107366686055
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6193746801896867604}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: af7ab0fbde8f11e4fb3108516c48d675, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &2165104753656862947
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6193746801896867604}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a25324b840a1aa43aa02270f2a81aa1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BlastDrive.Bombs.BombAnimation
+  minSpeed: 1
+  maxSpeed: 3
 --- !u!1 &7157813576231488229
 GameObject:
   m_ObjectHideFlags: 0

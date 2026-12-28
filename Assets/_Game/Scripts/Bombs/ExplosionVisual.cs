@@ -18,7 +18,24 @@ namespace BlastDrive.Bombs
         [SerializeField] private Sprite endLeft;
         [SerializeField] private Sprite endRight;
 
+        [Header("Second Frame")]
+        [SerializeField] private Sprite centerFrame2;
+        [SerializeField] private Sprite horizontalFrame2;
+        [SerializeField] private Sprite verticalFrame2;
+        [SerializeField] private Sprite endUpFrame2;
+        [SerializeField] private Sprite endDownFrame2;
+        [SerializeField] private Sprite endLeftFrame2;
+        [SerializeField] private Sprite endRightFrame2;
+
+        [Header("Animation Settings")]
+        [SerializeField] private float frameDuration = 0.09f;
+
         private SpriteRenderer spriteRenderer;
+
+        private Sprite firstFrame;
+        private Sprite secondFrame;
+
+        private float elapsedTime;
 
         private void Awake()
         {
@@ -27,39 +44,67 @@ namespace BlastDrive.Bombs
 
         public void Configure(Vector3Int direction, bool isEnd)
         {
-            Sprite selectedSprite;
-
             if (direction == Vector3Int.zero)
             {
-                selectedSprite = center;
+                firstFrame = center;
+                secondFrame = centerFrame2;
             }
             else if (!isEnd)
             {
-                selectedSprite = direction.x != 0
-                    ? horizontal
-                    : vertical;
+                if (direction.x != 0)
+                {
+                    firstFrame = horizontal;
+                    secondFrame = horizontalFrame2;
+                }
+                else
+                {
+                    firstFrame = vertical;
+                    secondFrame = verticalFrame2;
+                }
             }
             else if (direction == Vector3Int.up)
             {
-                selectedSprite = endUp;
+                firstFrame = endUp;
+                secondFrame = endUpFrame2;
             }
             else if (direction == Vector3Int.down)
             {
-                selectedSprite = endDown;
+                firstFrame = endDown;
+                secondFrame = endDownFrame2;
             }
             else if (direction == Vector3Int.left)
             {
-                selectedSprite = endLeft;
+                firstFrame = endLeft;
+                secondFrame = endLeftFrame2;
             }
             else
             {
-                selectedSprite = endRight;
+                firstFrame = endRight;
+                secondFrame = endRightFrame2;
             }
 
-            if (selectedSprite != null)
+            elapsedTime = 0f;
+
+            if (firstFrame != null)
             {
-                spriteRenderer.sprite = selectedSprite;
+                spriteRenderer.sprite = firstFrame;
             }
+        }
+
+        private void Update()
+        {
+            if (firstFrame == null || secondFrame == null)
+                return;
+
+            elapsedTime += Time.deltaTime;
+
+            int frameIndex = Mathf.FloorToInt(
+                elapsedTime / Mathf.Max(frameDuration, 0.01f)
+            ) % 2;
+
+            spriteRenderer.sprite = frameIndex == 0
+                ? firstFrame
+                : secondFrame;
         }
     }
 }

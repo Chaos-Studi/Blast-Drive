@@ -205,3 +205,11 @@ MonoBehaviour:
   endDown: {fileID: 21300000, guid: 40625eb63e8f3854099cf952c6e3a1ed, type: 3}
   endLeft: {fileID: 21300000, guid: 6d8faef1673b4fb47b3b068121212c4e, type: 3}
   endRight: {fileID: 21300000, guid: 156c4d25ecc52d84d93b03d9482c8db9, type: 3}
+  centerFrame2: {fileID: 21300000, guid: 9298ae2eb35a9094cbc64a571858d96a, type: 3}
+  horizontalFrame2: {fileID: 21300000, guid: 866eba09f29760648951ec2254ec4137, type: 3}
+  verticalFrame2: {fileID: 21300000, guid: 70165061c4c643f46812fffea24eace0, type: 3}
+  endUpFrame2: {fileID: 21300000, guid: 653f70a964044be4796eb62d750d276f, type: 3}
+  endDownFrame2: {fileID: 21300000, guid: 313143c1cbcf5164186127e8d4431e01, type: 3}
+  endLeftFrame2: {fileID: 21300000, guid: ff100e50b9173b14293145f84a51c1e2, type: 3}
+  endRightFrame2: {fileID: 21300000, guid: b64a5a59b64d01f4b88d9aaa3df5e192, type: 3}
+  frameDuration: 0.09
