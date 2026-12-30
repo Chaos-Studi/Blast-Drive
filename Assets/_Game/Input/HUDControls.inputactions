@@ -1,0 +1,36 @@
+{
+    "version": 1,
+    "name": "HUDControls",
+    "maps": [
+        {
+            "name": "Interface",
+            "id": "3893d75c-eb2c-45a8-a9e2-143bdb5f7e87",
+            "actions": [
+                {
+                    "name": "ShowStats",
+                    "type": "Button",
+                    "id": "6c69c57b-dc14-4a39-8ee7-89b01b65dd02",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "7f2b7459-231e-409c-aec8-5f990f735bad",
+                    "path": "<Keyboard>/tab",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "ShowStats",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
+        }
+    ],
+    "controlSchemes": []
+}

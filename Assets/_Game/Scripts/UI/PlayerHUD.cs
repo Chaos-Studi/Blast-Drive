@@ -15,6 +15,11 @@ namespace BlastDrive.UI
         [SerializeField] private TMP_Text healthText;
         [SerializeField] private TMP_Text scoreText;
 
+        [Header("Health Icons")]
+        [SerializeField] private Image[] hearts;
+        [SerializeField] private Sprite fullHeart;
+        [SerializeField] private Sprite emptyHeart;
+
         private MatchParticipant participant;
         private CanvasGroup canvasGroup;
 
@@ -52,19 +57,36 @@ namespace BlastDrive.UI
 
             bool isAlive = participant.IsAlive;
 
-            if (isAlive)
-            {
-                healthText.text =
-                    $"HP: {avatar.CurrentHealth} / {avatar.MaxHealth}";
-            }
-            else
-            {
-                healthText.text = "ELIMINATED";
-            }
+            int currentHealth = avatar != null
+                ? avatar.CurrentHealth
+                : 0;
 
-            scoreText.text = $"SCORE: {participant.Score}";
+            int maxHealth = avatar != null
+                ? avatar.MaxHealth
+                : hearts.Length;
 
-            canvasGroup.alpha = isAlive ? 1f : 0.45f;
+            UpdateHearts(currentHealth, maxHealth);
+
+            healthText.gameObject.SetActive(!isAlive);
+            healthText.text = "ELIMINATED";
+
+            scoreText.text = $"PTS {participant.Score}";
+
+            canvasGroup.alpha = isAlive ? 1f : 0.6f;
+        }
+
+        private void UpdateHearts(
+            int currentHealth,
+            int maxHealth)
+        {
+            for (int i = 0; i < hearts.Length; i++)
+            {
+                hearts[i].gameObject.SetActive(i < maxHealth);
+
+                hearts[i].sprite = i < currentHealth
+                    ? fullHeart
+                    : emptyHeart;
+            }
         }
     }
 }
