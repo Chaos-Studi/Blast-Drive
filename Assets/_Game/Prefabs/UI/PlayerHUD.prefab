@@ -608,8 +608,8 @@ MonoBehaviour:
   hearts:
   - {fileID: 181827874195671412}
   - {fileID: 8309985355722454779}
-  fullHeart: {fileID: 3630697625406225826, guid: b25eda80a7dfcf0418f5cd112e109e02, type: 3}
-  emptyHeart: {fileID: 8799976042888554089, guid: d51826231a780be43926f7d8052eb596, type: 3}
+  fullHeart: {fileID: 21300000, guid: b25eda80a7dfcf0418f5cd112e109e02, type: 3}
+  emptyHeart: {fileID: 21300000, guid: d51826231a780be43926f7d8052eb596, type: 3}
 --- !u!1 &4201457910920625019
 GameObject:
   m_ObjectHideFlags: 0

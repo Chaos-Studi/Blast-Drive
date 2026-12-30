@@ -12,6 +12,15 @@ namespace BlastDrive.Match
 
         public PlayerHealth Avatar { get; private set; }
 
+        private int roundStartScore;
+
+        public int RoundPoints => Score - roundStartScore;
+
+        public void MarkRoundStart()
+        {
+            roundStartScore = Score;
+        }
+
         public bool IsAlive =>
             Avatar != null && Avatar.IsAlive;
 
@@ -47,6 +56,7 @@ namespace BlastDrive.Match
             Score = 0;
             Eliminations = 0;
             RoundWins = 0;
+            roundStartScore = 0;
         }
     }
 }
