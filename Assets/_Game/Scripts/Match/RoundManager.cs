@@ -11,7 +11,7 @@ namespace BlastDrive.Match
         public RoundState State { get; private set; }
             = RoundState.Waiting;
         public float CountdownRemaining { get; private set; }
-
+        public MatchParticipant RoundWinner { get; private set; }
         public float RoundTimeRemaining { get; private set; }
         public event Action RoundFinished;
 
@@ -44,6 +44,13 @@ namespace BlastDrive.Match
                 return false;
             }
 
+            RoundWinner = null;
+
+            foreach (MatchParticipant participant
+                in playerManager.Participants)
+            {
+                participant.MarkRoundStart();
+            }
             CountdownRemaining = config.CountdownSeconds;
             RoundTimeRemaining = config.TimeLimitSeconds;
 
@@ -92,6 +99,8 @@ namespace BlastDrive.Match
                 {
                     if (!participant.IsAlive)
                         continue;
+
+                    RoundWinner = participant;
 
                     scoreManager.AwardRoundWin(participant);
 

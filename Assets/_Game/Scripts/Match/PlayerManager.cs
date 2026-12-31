@@ -121,14 +121,16 @@ namespace BlastDrive.Match
                 bombPlacement.SetBombManager(bombManager);
             }
 
-            SpriteRenderer sprite =
-                avatar.GetComponentInChildren<SpriteRenderer>();
+            PlayerVisual visual =
+                avatar.GetComponentInChildren<PlayerVisual>();
 
-            if (sprite != null)
+            if (visual != null)
             {
-                sprite.color =
-                    playerColors[index % playerColors.Length];
+                visual.SetPlayerColor(
+                    GetPlayerColor(participant.PlayerId)
+                );
             }
+
 
             participant.AssignAvatar(avatar);
 
@@ -246,6 +248,14 @@ namespace BlastDrive.Match
                     rb.linearVelocity = Vector2.zero;
                 }
             }
+        }
+
+
+        public Color GetPlayerColor(int playerId)
+        {
+            int index = Mathf.Max(0, playerId - 1);
+
+            return playerColors[index % playerColors.Length];
         }
     }
 }

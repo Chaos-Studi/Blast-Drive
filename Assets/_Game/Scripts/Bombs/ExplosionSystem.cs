@@ -47,9 +47,13 @@ namespace BlastDrive.Bombs
         }
 
         public void SpawnExplosions(
-    IReadOnlyList<Vector3Int> cells,
-    int ownerPlayerId)
+            Vector3Int origin,
+            IReadOnlyList<Vector3Int> cells,
+            int ownerPlayerId)
         {
+            HashSet<Vector3Int> affectedCells =
+                new HashSet<Vector3Int>(cells);
+
             foreach (Vector3Int cell in cells)
             {
                 Vector3 position = arenaGrid.GetCellCenter(cell);
@@ -61,6 +65,25 @@ namespace BlastDrive.Bombs
                     transform
                 );
 
+                Vector3Int delta = cell - origin;
+
+                Vector3Int direction = new Vector3Int(
+                    System.Math.Sign(delta.x),
+                    System.Math.Sign(delta.y),
+                    0
+                );
+
+                bool isEnd = direction != Vector3Int.zero
+                    && !affectedCells.Contains(cell + direction);
+
+                ExplosionVisual explosionVisual =
+                    explosion.GetComponentInChildren<ExplosionVisual>();
+
+                if (explosionVisual != null)
+                {
+                    explosionVisual.Configure(direction, isEnd);
+                }
+
                 ExplosionDamage explosionDamage =
                     explosion.GetComponentInChildren<ExplosionDamage>();
 
@@ -70,9 +93,7 @@ namespace BlastDrive.Bombs
                 }
                 else
                 {
-                    Debug.LogError(
-                        "Explosion prefab is missing ExplosionDamage."
-                    );
+                    Debug.LogError("Explosion prefab is missing ExplosionDamage.");
                 }
 
                 Destroy(explosion, explosionDuration);

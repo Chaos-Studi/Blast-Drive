@@ -136,3 +136,12 @@ crashlytics-build.properties
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+
+
+# Third-party licensed assets
+/Assets/ThirdParty/Atomic Realm/
+/Assets/ThirdParty/Atomic Realm.meta
+
+# Pixel Explosive - licensed assets
+/Assets/ThirdParty/PixelExplosive/
+/Assets/ThirdParty/PixelExplosive.meta
