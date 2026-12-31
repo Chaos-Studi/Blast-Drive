@@ -19,4 +19,4 @@ MonoBehaviour:
   timeLimitSeconds: 180
   roundCount: 3
   countdownSeconds: 3
-  roundIntervalSeconds: 3
+  roundIntervalSeconds: 5

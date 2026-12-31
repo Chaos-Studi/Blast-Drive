@@ -117,11 +117,11 @@ namespace BlastDrive.Match
             }
         }
 
-        public void PrintMatchResult()
+        public List<MatchParticipant> GetMatchLeaders()
         {
             int highestScore = int.MinValue;
 
-            List<string> leaders = new();
+            List<MatchParticipant> leaders = new();
 
             foreach (MatchParticipant participant
                 in playerManager.Participants)
@@ -131,13 +131,21 @@ namespace BlastDrive.Match
                     highestScore = participant.Score;
 
                     leaders.Clear();
-                    leaders.Add(participant.DisplayName);
+                    leaders.Add(participant);
                 }
                 else if (participant.Score == highestScore)
                 {
-                    leaders.Add(participant.DisplayName);
+                    leaders.Add(participant);
                 }
             }
+
+            return leaders;
+        }
+
+
+        public void PrintMatchResult()
+        {
+            List<MatchParticipant> leaders = GetMatchLeaders();
 
             PrintScoreboard();
 
@@ -147,15 +155,22 @@ namespace BlastDrive.Match
             if (leaders.Count == 1)
             {
                 Debug.Log(
-                    $"Match Winner: {leaders[0]} | " +
-                    $"Score: {highestScore}"
+                    $"Match Winner: {leaders[0].DisplayName} | " +
+                    $"Score: {leaders[0].Score}"
                 );
             }
             else
             {
+                List<string> names = new();
+
+                foreach (MatchParticipant leader in leaders)
+                {
+                    names.Add(leader.DisplayName);
+                }
+
                 Debug.Log(
-                    $"Match Draw: {string.Join(", ", leaders)} | " +
-                    $"Score: {highestScore}"
+                    $"Match Draw: {string.Join(", ", names)} | " +
+                    $"Score: {leaders[0].Score}"
                 );
             }
         }
